@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Xác nhận đơn hàng{% endblock %}
+{% block content %}
+<h2>Xác nhận đơn hàng</h2>
+
+<div class="product-summary" style="display: flex; gap: 40px; align-items: flex-start; margin-top: 20px;">
+    <div class="product-left">
+        <img src="/media/{{ phone.image }}" alt="{{ phone.name }}" style="width: 250px; border-radius: 10px;">
+    </div>
+
+    <div class="product-right">
+        <h3 style="margin: 0;">{{ phone.name }}</h3>
+        <p>Giá: <b>{{ phone.price }}</b></p>
+        <p><b>Phiên bản:</b> {{ version.version_name }}</p>
+        <p><b>Màu sắc:</b> {{ color.color_name }}</p>
+        <p><b>Số lượng:</b> {{ quantity }}</p>
+
+        <form method="POST" action="{% url 'checkout_page' %}" style="margin-top: 20px;">
+            {% csrf_token %}
+            <input type="hidden" name="phone_id" value="{{ phone.id }}">
+            <input type="hidden" name="version_id" value="{{ version.id }}">
+            <input type="hidden" name="color_id" value="{{ color.id }}">
+            <input type="hidden" name="quantity" value="{{ quantity }}">
+
+            <label for="address"><b>Nhập địa chỉ giao hàng:</b></label><br>
+            <input type="text" name="address" id="address"
+                   placeholder="Địa chỉ của bạn là..."
+        
+                   style="width: 350px; padding: 8px; margin-top: 8px; border-radius: 6px; border: 1px solid #ccc;"><br><br>
+
+            <button type="submit"
+                    class="btn btn-success"
+                    style="padding: 10px 20px; background-color: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                Xác nhận mua hàng
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

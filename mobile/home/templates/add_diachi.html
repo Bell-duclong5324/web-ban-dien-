@@ -1,0 +1,16 @@
+<html>
+<head>
+    <title>Add Phone</title>
+</head>
+<body>
+    <h1>Thêm Địa Chỉ</h1>
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+            {{field.label}}
+            {{field}}
+        {% endfor %}
+        <input type="submit" value="Thêm Địa Chỉ">
+    </form>
+</body>
+</html>  

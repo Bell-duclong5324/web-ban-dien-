@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Đặt hàng thành công{% endblock %}
+
+{% block content %}
+
+    
+
+<link rel="stylesheet" type="text/css" href="{% static 'main2.css' %}">
+<div class="success-container">
+    <h2>Đặt hàng thành công!</h2>
+    <div class="product-box">
+        <img src="/media/{{ phone.image }}" alt="{{ phone.name }}">
+        <p><b>Sản phẩm:</b> {{ name.name }}</p>
+        <p><b>Phiên bản:</b> {{ version.version_name }}</p>
+        <p><b>Màu sắc:</b> {{ color.color_name }}</p>
+        <p><b>Số lượng:</b> {{ quantity }}</p>
+        <p><b>Địa chỉ giao hàng:</b> {{ address }}</p>
+    </div>
+
+    <a href="{% url 'website' %}" class="success-btn">Quay lại trang chủ</a>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% load static %}
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng ký tài khoản</title>
+    <link rel="stylesheet" href="{% static 'main.css' %}">
+</head>
+<body class="auth-body">
+
+<div class="auth-container">
+    <div class="auth-card">
+        <h2 class="auth-title">Đăng ký tài khoản</h2>
+        <p class="auth-subtitle">Tạo tài khoản mới để mua sắm dễ dàng hơn.</p>
+
+        <form method="POST" class="auth-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="auth-btn">Đăng ký</button>
+        </form>
+
+        <p class="auth-switch">
+            Đã có tài khoản?
+            <a href="{% url 'login' %}">Đăng nhập ngay</a>
+        </p>
+    </div>
+</div>
+</body>
+</html>

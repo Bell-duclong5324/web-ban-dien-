@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+{% block title %}Website{% endblock %}
+{% block content %}
+    <div class="all"> 
+        <div class="left">
+          <a class="menu-item-1" href="{% url 'show_user' %}">
+    <div class="menu-item">
+        <span>--- Điện thoại, Tablet ---</span>
+    </div>
+</a>        
+ <a class="menu-item-1" href="{% url 'show_user' %}">
+    <div class="menu-item">
+        <span>--- LapTop ---</span>
+    </div>
+</a>
+ <a class="menu-item-1" href="{% url 'show_user' %}">
+    <div class="menu-item">
+        <span>--- Âm thanh, mic thu âm--</span>
+    </div>
+</a>
+ <a class="menu-item-1" href="{% url 'show_user' %}">
+    <div class="menu-item">
+        <span>-- Đồng hồ, camera --</span>
+    </div>
+</a>
+ <a class="menu-item-1" href="{% url 'show_user' %}">
+    <div class="menu-item">
+        <span>--  Phụ kiện  --</span>
+    </div>
+</a>
+ <a class="menu-item-1" href="{% url 'show_user' %}">
+    <div class="menu-item">
+        <span>--  Hàng cũ  --</span>
+    </div>
+</a>
+ <a class="menu-item-1" href="{% url 'show_user' %}">
+    <div class="menu-item">
+        <span>--  Thông Tin công nghệ  --</span>
+    </div>
+</a>
+
+        </div>
+
+        <div class="main">
+             <marquee behavior="scroll" direction="left">
+Noel 2025 sắp trở lại - Đăng ký ngay!
+Sản phẩm Chính hãng - Xuất VAT đầy đủ
+Giao nhanh - Miễn phí
+cho đơn 300k
+Thu cũ
+giá ngon -
+Lên đời
+tiết kiệm
+</marquee>
+            <h1>Danh sách điện thoại</h1>
+        <form method="get">
+    <label>Chọn thương hiệu:</label>
+    <select name="brand">
+        <option value="">--------</option>
+        {% for b in brands %}
+            <option value="{{ b.name_brand }}"
+                {% if request.GET.brand == b.name_brand %}selected{% endif %}>
+                {{ b.name_brand }}
+            </option>
+        {% endfor %}
+    </select>
+    <button type="submit">tìm kiếm</button>
+</form>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            <div class="phone">
+                {% for phone in phones %}
+                
+                    <div class="p-1">
+                    <a class="menu-item-1" href="{% url 'in4' phone.id %}">
+                 <img src="/media/{{ phone.image }}" alt="{{ phone.name }}" width="200">
+                </a>
+                        <h5>{{ phone.name }}</h5>
+                        <h7>{{ phone.name_brand.name_brand }}</h7>
+                        <div>{{ phone.price }}</div>   
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="right">
+            <div class="ads">
+                <h4>Chào mừng bạn đến với Di Động Việt</h4>
+                <h>Nhập hội thành viên Smember để không bỏ lỡ các ưu đãi hấp dẫn.
+
+                    <a href="{% url 'login' %}">Đăng nhập ngay!</a>
+</h>
+            </div>
+            <div class="ads-1">
+                <h4>Hỗ trợ khách hàng</h4>
+                <h>Gọi ngay 1800.6018 (Miễn phí) để được tư vấn mua hàng và giải đáp thắc mắc.
+                    <a href="{% url 'show_user' %}">Liên hệ ngay!</a>
+                </div>
+            <div class="ads-2">
+                <a class="a1" href="{% url 'show_user' %}"><div class="ads-3"> Ưu đãi cho sinh viên </div></a>
+                <h>-Giảm 5% cho sinh viên khi mua.</h><br>
+                <h> -Đăng ký nhận ưu đãi</h>
+                <a class="a2" href="{% url 'show_user' %}"><div class ="ads-4">Thu cũ lên đời</div></a>
+                <h>-Thu cũ giá cao, lấy ngay tiền mặt.</h><br>
+                <h>-Đổi ngay điện thoại mới.</h>
+                </div>
+        </div>
+    </div>
+{% endblock %}

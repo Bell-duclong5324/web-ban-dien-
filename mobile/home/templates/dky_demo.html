@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Đăng Ký Demo{% endblock %}
+{% block content %}
+    <div class="demo-registration-container">
+        <h2>Đăng Ký Demo</h2>
+        <form method="post">
+            {% csrf_token %}
+            <label for="username">Tên đăng nhập:</label><br>
+            <input type="text" name="username" required><br>
+
+            <label for="email">Email:</label><br>
+            <input type="email" name="email" required><br>
+            <label for="password">Mật khẩu:</label><br>
+            <input type="password" name="password" required><br>
+            <button type="submit">Đăng Ký</button>
+        </form>
+    </div>
+{% endblock %}

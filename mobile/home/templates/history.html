@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Lịch Sử Mua Hàng{% endblock %}
+{% block content %}
+    <div class="history-container">
+        <h2>Lịch Sử Mua Hàng Của Bạn</h2>
+        <table class="history-table">
+            
+                <table border="1" class ="history-table">
+                <tr class="htr1">
+                    <th class="hth1">Tên người dùng</th>
+                    <th class="hth1">Địa chỉ</th>
+                    <th class="hth1"> Điện thoại </th>
+                    <th class="hth1">Dung lượng máy </th>
+                    <th class="hth1">Màu sắc</th>
+                    <th class="hth1"> Ngày đặt hàng </th>
+                </tr>
+         
+           
+                {% for order in history %}
+                <tr class="htr1">
+                    <td>{{ order.user }}</td>
+                    <td>{{ order.address }}</td>
+                    <td>{{ order.name }}</td>
+                    <td>{{ order.version }}</td>
+                    <td>{{ order.color }}</td>
+                    <td>{{ order.creat_at }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4">Bạn chưa có đơn hàng nào.</td>
+                </tr>
+                {% endfor %}
+           
+        </table>
+    </div>
+{% endblock %}

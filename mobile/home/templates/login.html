@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng nhập</title>
+    <link rel="stylesheet" href="{% static 'main.css' %}">
+</head>
+<body class="auth-body">
+
+<div class="auth-container">
+    <div class="auth-card">
+        <h2 class="auth-title">Đăng nhập</h2>
+        <p class="auth-subtitle">Chào mừng bạn trở lại Mobile Bell-Ell.</p>
+
+        <form method="POST" class="auth-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="auth-btn">Đăng nhập</button>
+        </form>
+
+        <p class="auth-switch">
+            Bạn chưa có tài khoản?
+            <a href="{% url 'register' %}">Đăng ký ngay</a>
+        </p>
+    </div>
+</div>
+
+</body>
+</html>

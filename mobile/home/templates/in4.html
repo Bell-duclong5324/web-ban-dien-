@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Chi Tiết Sản Phẩm{% endblock %}
+
+{% block content %}
+<div class="banner">
+  <marquee>Khuyến mãi lớn - Noel 2025 - Mua ngay kẻo lỡ!</marquee>
+</div>
+
+<div class="product-container">
+  <div class="product-left">
+    <img src="/media/{{ phone.image }}" class="product-img">
+  </div>
+  <div class="product-right">
+    <h1 class="product-title">{{ phone.name }}</h1>
+    <div class="product-price">{{ phone.price }}₫</div>
+    <div class="product-brand">
+      Thương hiệu: <b>{{ phone.name_brand.name_brand }}</b>
+    </div>
+
+    
+    <form method="POST" action="{% url 'order_view' phone.id %}">
+    {% csrf_token %}
+
+    <h3>Phiên bản:</h3>
+    {% for v in versions %}
+        <label>
+            <input type="radio" name="version" value="{{ v.id }}" required>
+            {{ v.version_name }}
+        </label>
+    {% endfor %}
+
+    <h3>Màu sắc:</h3>
+    {% for c in colors %}
+        <label>
+            <input type="radio" name="color" value="{{ c.id }}" required>
+            {{ c.color_name }}
+        </label>
+    {% endfor %}
+
+    <br>
+    <label>Số lượng:</label>
+    <input type="number" name="quantity" value="1">
+
+    <br><br>
+    <button type="submit">Mua ngay</button>
+</form>
+  </div>
+</div>
+
+{% endblock %}
+
+<p>
+  Di Động Việt - Hệ thống bán lẻ điện thoại di động, máy tính bảng, phụ kiện chính hãng tại Việt Nam.
+  Cam kết sản phẩm chính hãng, giá tốt, dịch vụ chuyên nghiệp và nhiều ưu đãi hấp dẫn dành cho khách hàng.
+</p>

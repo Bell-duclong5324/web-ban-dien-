@@ -1,0 +1,40 @@
+{% load static %}
+<html>
+<head>
+    <title>Phone List</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'table.css' %}">
+</head>
+<body>
+    <h1>Danh sách Người Dùng</h1>
+    <ul>
+           <table border="1">
+            
+               <th>Tên Người Dùng </th>
+               <th>Email</th>
+               <th>Số Điện Thoại</th>
+               <th>Mật Khẩu</th>
+               <th>Địa Chỉ</th>
+               <th>Sửa</th>
+               <th>Xóa</th>
+            </tr>
+             {% for user in users %}
+
+            <tr>
+               <td>{{ user.user }}</td>
+               <td>{{ user.email }}</td>
+               <td>{{ user.numberphone }}</td>
+               <td>{{ user.password }}</td>
+               <td>
+                   {% for address in user.addresses_set.all %}
+                       {{ address.street }}, {{ address.city }}<br>
+                   {% empty %}
+                       No addresses available.
+                   {% endfor %}
+               </td>
+               <td><a href="{% url 'update_user' user.id %}">Sửa</a></td>
+                <td><a href="{% url 'delete_user' user.id %}">Xóa</a></td>
+            </tr>
+        {% endfor %}
+    </ul>
+</body>
+</html>

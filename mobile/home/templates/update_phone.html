@@ -1,0 +1,13 @@
+<html>
+<head>
+    <title>Cập nhật điện thoại</title>
+</head>
+<body>
+    <h1>Cập nhật thông tin điện thoại {{ form.instance.name }}</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Cập nhật</button>
+    </form>
+</body>
+</html>
